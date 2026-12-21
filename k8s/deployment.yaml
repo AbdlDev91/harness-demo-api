@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harness-demo-api
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: harness-demo-api
+  template:
+    metadata:
+      labels:
+        app: harness-demo-api
+    spec:
+      containers:
+        - name: api
+          image: alaarf/harness-demo-api:11
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi

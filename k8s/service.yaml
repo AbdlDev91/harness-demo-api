@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: harness-demo-api
+spec:
+  selector:
+    app: harness-demo-api
+  ports:
+    - port: 80
+      targetPort: 8080
