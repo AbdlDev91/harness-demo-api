@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: <+artifacts.primary.image>
+          image: <+pipeline.stages.Deploy_Springboot_api__pre_production_infrastructure_kubernetes_d820_K8s_demo_deployment.steps.artifacts.primary.image>
           ports:
             - containerPort: 8080
           readinessProbe:

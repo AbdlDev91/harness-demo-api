@@ -1,3 +1,3 @@
 # Values injected into k8s/deployment.yaml at deploy time
 # The tag placeholder is replaced by the pipeline with the execution number
-image: <+artifacts.primary.image>
+image: <+pipeline.stages.Deploy_Springboot_api__pre_production_infrastructure_kubernetes_d820_K8s_demo_deployment.steps.artifacts.primary.image>
