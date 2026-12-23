@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: alaarf/harness-demo-api:IMAGE_TAG
+          image: <+artifact.image>
           ports:
             - containerPort: 8080
           readinessProbe:
